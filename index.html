@@ -2,123 +2,427 @@
 <html lang="it">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Noi Due - Richieste Rapide</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>NoiDue</title>
+
+  <!-- Collegamento PWA e impostazioni iOS/iPadOS -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="NoiDue">
+  <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/833/833472.png">
+
   <style>
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
-      background: #f5f5f7;
-      margin: 0;
-      padding: 20px;
-      color: #1d1d1f;
+    :root {
+      --bg-gradient-top: #ffeef4;
+      --bg-gradient-bottom: #ffd6e5;
+      --surface: rgba(255, 255, 255, 0.88);
+      --surface-solid: #ffffff;
+      --pink-primary: #e83e8c;
+      --pink-dark: #c21866;
+      --pink-soft: #ffe0ec;
+      --pink-border: rgba(232, 62, 140, 0.18);
+      --text-main: #2d1620;
+      --text-muted: #7a5263;
+      --shadow: 0 8px 24px rgba(194, 24, 102, 0.08);
     }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif;
+      background: linear-gradient(180deg, var(--bg-gradient-top) 0%, var(--bg-gradient-bottom) 100%);
+      min-height: 100vh;
+      margin: 0;
+      padding: 24px 16px 48px;
+      color: var(--text-main);
+    }
+
     .container {
-      max-width: 420px;
+      max-width: 450px;
       margin: 0 auto;
     }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      padding: 14px 16px;
+      border-radius: 20px;
+      border: 1px solid var(--pink-border);
+      box-shadow: var(--shadow);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #ff6fa5, var(--pink-primary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      box-shadow: 0 4px 12px rgba(232, 62, 140, 0.25);
+    }
+
     h1 {
-      font-size: 24px;
-      margin-bottom: 6px;
+      font-size: 23px;
+      margin: 0;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      color: var(--pink-dark);
     }
+
+    .role-switch {
+      display: flex;
+      background: var(--pink-soft);
+      border-radius: 12px;
+      padding: 3px;
+      border: 1px solid var(--pink-border);
+    }
+
+    .role-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 12px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .role-btn.active {
+      background: var(--pink-primary);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(232, 62, 140, 0.3);
+    }
+
     p.sub {
-      color: #6e6e73;
-      margin-top: 0;
-      margin-bottom: 20px;
+      color: var(--text-muted);
+      margin: 12px 4px 18px;
       font-size: 14px;
+      font-weight: 500;
     }
+
     .grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 12px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
+
     button.quick {
-      background: #ffffff;
-      border: 1px solid #d2d2d7;
-      border-radius: 14px;
+      background: var(--surface);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--pink-border);
+      border-radius: 20px;
       padding: 18px 12px;
-      font-size: 16px;
-      font-weight: 600;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
       cursor: pointer;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.14s ease, background 0.2s ease, border-color 0.2s ease;
+      text-align: center;
     }
+
+    button.quick:hover {
+      border-color: var(--pink-primary);
+    }
+
     button.quick:active {
-      background: #e5e5ea;
+      transform: scale(0.96);
+      background: var(--pink-soft);
     }
+
+    button.quick span.emoji {
+      font-size: 28px;
+      line-height: 1;
+    }
+
     .custom-box {
       display: flex;
       gap: 8px;
-      margin-bottom: 24px;
+      margin-bottom: 26px;
+      background: var(--surface);
+      padding: 8px;
+      border-radius: 18px;
+      border: 1px solid var(--pink-border);
+      box-shadow: var(--shadow);
     }
+
     input {
       flex: 1;
-      padding: 12px;
+      padding: 11px 12px;
       border-radius: 12px;
-      border: 1px solid #d2d2d7;
-      font-size: 16px;
-    }
-    button.send {
-      background: #007aff;
-      color: white;
       border: none;
-      border-radius: 12px;
-      padding: 0 18px;
-      font-size: 16px;
-      font-weight: 600;
-    }
-    .card {
-      background: white;
-      padding: 14px;
-      border-radius: 12px;
-      margin-bottom: 10px;
-      border-left: 4px solid #007aff;
+      background: transparent;
       font-size: 15px;
+      color: var(--text-main);
+      outline: none;
     }
-    .time {
+
+    input::placeholder {
+      color: #a67c8e;
+    }
+
+    button.send {
+      background: linear-gradient(135deg, #ff5c93, var(--pink-primary));
+      color: #ffffff;
+      border: none;
+      border-radius: 13px;
+      padding: 0 18px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(232, 62, 140, 0.28);
+      transition: transform 0.12s ease;
+    }
+
+    button.send:active {
+      transform: scale(0.96);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding: 0 4px;
+    }
+
+    h3 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--pink-dark);
+    }
+
+    .clear-btn {
+      background: var(--surface);
+      border: 1px solid var(--pink-border);
+      color: var(--pink-dark);
       font-size: 12px;
-      color: #86868b;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(10px);
+      padding: 14px 16px;
+      border-radius: 18px;
+      margin-bottom: 10px;
+      border: 1px solid var(--pink-border);
+      border-left: 5px solid var(--pink-primary);
+      box-shadow: var(--shadow);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      transition: opacity 0.2s ease;
+    }
+
+    .card.done {
+      opacity: 0.58;
+      border-left-color: #c79bad;
+    }
+
+    .card.done .msg {
+      text-decoration: line-through;
+    }
+
+    .msg {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .meta {
+      font-size: 12px;
+      color: var(--text-muted);
       margin-top: 4px;
+    }
+
+    .done-btn {
+      background: var(--pink-soft);
+      color: var(--pink-dark);
+      border: 1px solid var(--pink-border);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .card.done .done-btn {
+      background: #f1e6eb;
+      color: var(--text-muted);
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 14px;
+      padding: 26px 12px;
+      background: var(--surface);
+      border-radius: 18px;
+      border: 1px dashed var(--pink-border);
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <h1>Invia una necessità</h1>
-    <p class="sub">Tocca un pulsante per avvisare l'altra persona</p>
+    <header>
+      <div class="brand">
+        <div class="brand-badge">🩷</div>
+        <h1>NoiDue</h1>
+      </div>
+      <div class="role-switch">
+        <button class="role-btn active" id="btn-io" onclick="impostaRuolo('Io')">Io</button>
+        <button class="role-btn" id="btn-altro" onclick="impostaRuolo('Altro')">Altro</button>
+      </div>
+    </header>
+
+    <p class="sub">Tocca una necessità rapida oppure scrivi un messaggio:</p>
 
     <div class="grid">
-      <button class="quick" onclick="invia('🛒 Fai la spesa')">🛒 Fai la spesa</button>
-      <button class="quick" onclick="invia('🚗 Passa a prendermi')">🚗 Passa a prendermi</button>
-      <button class="quick" onclick="invia('📞 Chiamami appena puoi')">📞 Chiamami</button>
-      <button class="quick" onclick="invia('🍽️ Cosa mangiamo?')">🍽️ Cosa mangiamo?</button>
+      <button class="quick" onclick="aggiungiRichiesta('🛒 Fai la spesa')">
+        <span class="emoji">🛒</span>
+        <span>Fai la spesa</span>
+      </button>
+      <button class="quick" onclick="aggiungiRichiesta('🚗 Passa a prendermi')">
+        <span class="emoji">🚗</span>
+        <span>Passa a prendermi</span>
+      </button>
+      <button class="quick" onclick="aggiungiRichiesta('📞 Chiamami appena puoi')">
+        <span class="emoji">📞</span>
+        <span>Chiamami</span>
+      </button>
+      <button class="quick" onclick="aggiungiRichiesta('🍽️ Cosa mangiamo?')">
+        <span class="emoji">🍽️</span>
+        <span>Cosa mangiamo?</span>
+      </button>
+      <button class="quick" onclick="aggiungiRichiesta('💊 Ricordati le medicine')">
+        <span class="emoji">💊</span>
+        <span>Medicine / Integratori</span>
+      </button>
+      <button class="quick" onclick="aggiungiRichiesta('🏠 Sto tornando a casa')">
+        <span class="emoji">🏠</span>
+        <span>Sto tornando</span>
+      </button>
+      <button class="quick" onclick="aggiungiRichiesta('☕ Portami un caffè / qualcosa di dolce')">
+        <span class="emoji">☕</span>
+        <span>Caffè / Sfizio</span>
+      </button>
+      <button class="quick" onclick="aggiungiRichiesta('📦 Passa a ritirare qualcosa')">
+        <span class="emoji">📦</span>
+        <span>Ritira qualcosa</span>
+      </button>
     </div>
 
     <div class="custom-box">
-      <input type="text" id="testo" placeholder="Scrivi un'altra richiesta...">
+      <input type="text" id="testo" placeholder="Scrivi un'altra richiesta..." onkeypress="if(event.key==='Enter') inviaTesto()">
       <button class="send" onclick="inviaTesto()">Invia</button>
     </div>
 
-    <h3>Ultime richieste</h3>
+    <div class="section-header">
+      <h3>Richieste</h3>
+      <button class="clear-btn" onclick="svuotaCompletate()">Pulisci completate</button>
+    </div>
     <div id="lista"></div>
   </div>
 
   <script>
-    function invia(messaggio) {
+    let ruoloAttuale = localStorage.getItem('ruolo_app') || 'Io';
+    let richieste = JSON.parse(localStorage.getItem('richieste_app') || '[]');
+
+    function impostaRuolo(ruolo) {
+      ruoloAttuale = ruolo;
+      localStorage.setItem('ruolo_app', ruolo);
+      document.getElementById('btn-io').classList.toggle('active', ruolo === 'Io');
+      document.getElementById('btn-altro').classList.toggle('active', ruolo === 'Altro');
+    }
+
+    function salvaERenderizza() {
+      localStorage.setItem('richieste_app', JSON.stringify(richieste));
       const lista = document.getElementById('lista');
+      lista.innerHTML = '';
+
+      if (richieste.length === 0) {
+        lista.innerHTML = '<div class="empty">Nessuna richiesta attiva al momento.</div>';
+        return;
+      }
+
+      richieste.forEach((item, index) => {
+        const card = document.createElement('div');
+        card.className = 'card' + (item.fatto ? ' done' : '');
+        card.innerHTML = `
+          <div>
+            <div class="msg">${item.testo}</div>
+            <div class="meta">Da: ${item.autore} • alle ${item.ora}</div>
+          </div>
+          <button class="done-btn" onclick="toggleFatto(${index})">
+            ${item.fatto ? 'Fatto ✓' : 'Segna fatto'}
+          </button>
+        `;
+        lista.appendChild(card);
+      });
+    }
+
+    function aggiungiRichiesta(testo) {
       const ora = new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
-      const item = document.createElement('div');
-      item.className = 'card';
-      item.innerHTML = `<strong>${messaggio}</strong><div class="time">Inviata alle ${ora}</div>`;
-      lista.prepend(item);
+      richieste.unshift({
+        testo: testo,
+        autore: ruoloAttuale,
+        ora: ora,
+        fatto: false
+      });
+      salvaERenderizza();
     }
 
     function inviaTesto() {
       const input = document.getElementById('testo');
       if (input.value.trim() !== '') {
-        invia('💬 ' + input.value.trim());
+        aggiungiRichiesta('💬 ' + input.value.trim());
         input.value = '';
       }
     }
+
+    function toggleFatto(index) {
+      richieste[index].fatto = !richieste[index].fatto;
+      salvaERenderizza();
+    }
+
+    function svuotaCompletate() {
+      richieste = richieste.filter(r => !r.fatto);
+      salvaERenderizza();
+    }
+
+    impostaRuolo(ruoloAttuale);
+    salvaERenderizza();
   </script>
 </body>
 </html>
