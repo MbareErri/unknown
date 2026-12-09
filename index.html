@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Noi Due - Richieste Rapide</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #f5f5f7;
+      margin: 0;
+      padding: 20px;
+      color: #1d1d1f;
+    }
+    .container {
+      max-width: 420px;
+      margin: 0 auto;
+    }
+    h1 {
+      font-size: 24px;
+      margin-bottom: 6px;
+    }
+    p.sub {
+      color: #6e6e73;
+      margin-top: 0;
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    button.quick {
+      background: #ffffff;
+      border: 1px solid #d2d2d7;
+      border-radius: 14px;
+      padding: 18px 12px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+    button.quick:active {
+      background: #e5e5ea;
+    }
+    .custom-box {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    input {
+      flex: 1;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid #d2d2d7;
+      font-size: 16px;
+    }
+    button.send {
+      background: #007aff;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 0 18px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .card {
+      background: white;
+      padding: 14px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      border-left: 4px solid #007aff;
+      font-size: 15px;
+    }
+    .time {
+      font-size: 12px;
+      color: #86868b;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Invia una necessità</h1>
+    <p class="sub">Tocca un pulsante per avvisare l'altra persona</p>
+
+    <div class="grid">
+      <button class="quick" onclick="invia('🛒 Fai la spesa')">🛒 Fai la spesa</button>
+      <button class="quick" onclick="invia('🚗 Passa a prendermi')">🚗 Passa a prendermi</button>
+      <button class="quick" onclick="invia('📞 Chiamami appena puoi')">📞 Chiamami</button>
+      <button class="quick" onclick="invia('🍽️ Cosa mangiamo?')">🍽️ Cosa mangiamo?</button>
+    </div>
+
+    <div class="custom-box">
+      <input type="text" id="testo" placeholder="Scrivi un'altra richiesta...">
+      <button class="send" onclick="inviaTesto()">Invia</button>
+    </div>
+
+    <h3>Ultime richieste</h3>
+    <div id="lista"></div>
+  </div>
+
+  <script>
+    function invia(messaggio) {
+      const lista = document.getElementById('lista');
+      const ora = new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
+      const item = document.createElement('div');
+      item.className = 'card';
+      item.innerHTML = `<strong>${messaggio}</strong><div class="time">Inviata alle ${ora}</div>`;
+      lista.prepend(item);
+    }
+
+    function inviaTesto() {
+      const input = document.getElementById('testo');
+      if (input.value.trim() !== '') {
+        invia('💬 ' + input.value.trim());
+        input.value = '';
+      }
+    }
+  </script>
+</body>
+</html>
