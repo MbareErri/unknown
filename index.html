@@ -1,636 +1,528 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>NoiDue</title>
-
+  <meta name="theme-color" content="#ec4899" />
   <style>
-    :root {
-      --bg-top: #ffeef4;
-      --bg-bottom: #ffd6e5;
-      --surface: rgba(255, 255, 255, 0.9);
-      --pink-primary: #e83e8c;
-      --pink-dark: #c21866;
-      --pink-soft: #ffe0ec;
-      --pink-border: rgba(232, 62, 140, 0.2);
-      --text-main: #2d1620;
-      --text-muted: #7a5263;
-      --shadow: 0 8px 24px rgba(194, 24, 102, 0.08);
-    }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif;
-      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      margin: 0;
       min-height: 100vh;
-      margin: 0;
-      padding: 22px 16px 48px;
-      color: var(--text-main);
-    }
-
-    .container {
-      max-width: 450px;
-      margin: 0 auto;
-    }
-
-    .panel {
-      background: var(--surface);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--pink-border);
-      border-radius: 22px;
-      padding: 18px;
-      box-shadow: var(--shadow);
-      margin-bottom: 16px;
-    }
-
-    header {
+      background: linear-gradient(180deg, #fdf2f8 0%, #fce7f3 100%);
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-      background: var(--surface);
-      padding: 14px 16px;
-      border-radius: 20px;
-      border: 1px solid var(--pink-border);
-      box-shadow: var(--shadow);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand-badge {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #ff6fa5, var(--pink-primary));
-      display: flex;
-      align-items: center;
       justify-content: center;
-      font-size: 20px;
-      color: #fff;
+      padding: 20px 14px 40px;
+      color: #1f2937;
     }
-
-    h1 {
-      font-size: 22px;
-      margin: 0;
-      font-weight: 800;
-      color: var(--pink-dark);
+    .container { width: 100%; max-width: 480px; display: flex; flex-direction: column; gap: 16px; }
+    .card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(236, 72, 153, 0.08);
     }
-
-    h2, h3 {
-      margin: 0 0 10px;
-      color: var(--pink-dark);
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
     }
-
-    p.sub {
-      color: var(--text-muted);
-      margin: 0 0 14px;
-      font-size: 13px;
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; color: #be185d; }
+    .logo-badge {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, #f43f5e, #ec4899);
+      display: flex; align-items: center; justify-content: center; color: #fff; font-size: 18px;
     }
-
-    .field {
+    h2 { margin: 0 0 6px; font-size: 22px; color: #9d174d; }
+    p.sub { margin: 0 0 16px; font-size: 14px; color: #6b7280; line-height: 1.4; }
+    input {
       width: 100%;
-      padding: 12px 14px;
-      border-radius: 13px;
-      border: 1px solid var(--pink-border);
-      background: #fff;
+      padding: 13px 14px;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 12px;
       font-size: 15px;
-      color: var(--text-main);
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       outline: none;
+      transition: border-color 0.2s;
     }
-
-    .field:focus {
-      border-color: var(--pink-primary);
+    input:focus { border-color: #ec4899; }
+    button {
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      transition: transform 0.1s, opacity 0.2s;
     }
-
+    button:active { transform: scale(0.98); }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-primary {
       width: 100%;
-      background: linear-gradient(135deg, #ff5c93, var(--pink-primary));
-      color: #fff;
-      border: none;
-      border-radius: 14px;
-      padding: 13px 16px;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
+      padding: 14px;
+      background: linear-gradient(90deg, #f43f5e, #ec4899);
+      color: #ffffff;
     }
-
-    .btn-secondary {
-      background: var(--pink-soft);
-      color: var(--pink-dark);
-      border: 1px solid var(--pink-border);
-      border-radius: 12px;
-      padding: 8px 12px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
+    .btn-soft {
+      padding: 9px 14px;
+      background: #fce7f3;
+      color: #be185d;
+      font-size: 13px;
     }
-
-    .row-between {
+    .status {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #be185d;
+      min-height: 18px;
+      word-break: break-word;
+    }
+    .hidden { display: none !important; }
+    .pair-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+      background: #fdf2f8;
+      border: 1px solid #fbcfe8;
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      font-size: 13px;
     }
-
-    .grid {
+    .code-pill {
+      font-family: monospace;
+      font-weight: 800;
+      color: #be185d;
+      background: #ffffff;
+      padding: 4px 8px;
+      border-radius: 8px;
+      border: 1px solid #f9a8d4;
+    }
+    .quick-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 16px;
+      gap: 10px;
+      margin-bottom: 14px;
     }
-
-    button.quick {
-      background: var(--surface);
-      border: 1px solid var(--pink-border);
-      border-radius: 18px;
-      padding: 16px 10px;
+    .btn-quick {
+      padding: 12px 10px;
+      background: #fdf2f8;
+      color: #9d174d;
+      border: 1px solid #fbcfe8;
       font-size: 14px;
-      font-weight: 700;
-      color: var(--text-main);
-      cursor: pointer;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 7px;
+      text-align: center;
     }
-
-    button.quick:active {
-      transform: scale(0.97);
-      background: var(--pink-soft);
-    }
-
-    button.quick span.emoji {
-      font-size: 26px;
-    }
-
-    .custom-box {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 20px;
-    }
-
-    .custom-box .field {
-      margin-bottom: 0;
-    }
-
-    .card {
-      background: var(--surface);
-      padding: 14px 16px;
-      border-radius: 16px;
-      margin-bottom: 10px;
-      border: 1px solid var(--pink-border);
-      border-left: 5px solid var(--pink-primary);
+    .custom-row { display: flex; gap: 8px; }
+    .custom-row input { margin-bottom: 0; }
+    .custom-row button { padding: 0 18px; background: #ec4899; color: #fff; }
+    .req-list { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+    .req-item {
+      background: #fdf2f8;
+      border: 1px solid #fbcfe8;
+      border-radius: 14px;
+      padding: 12px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
     }
-
-    .card.done {
-      opacity: 0.55;
-      border-left-color: #c79bad;
-    }
-
-    .card.done .msg {
-      text-decoration: line-through;
-    }
-
-    .msg {
-      font-size: 15px;
-      font-weight: 700;
-    }
-
-    .meta {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-top: 3px;
-    }
-
-    .badge-pair {
-      font-size: 12px;
-      background: var(--pink-soft);
-      color: var(--pink-dark);
-      padding: 6px 10px;
-      border-radius: 10px;
-      font-weight: 700;
-      margin-bottom: 12px;
-      display: inline-block;
-    }
-
-    .hidden {
-      display: none;
-    }
-
-    .status-msg {
-      font-size: 12px;
-      color: var(--pink-dark);
-      margin-top: 8px;
-      min-height: 16px;
-    }
+    .req-item.done { opacity: 0.55; text-decoration: line-through; }
+    .req-meta { font-size: 12px; color: #9d174d; font-weight: 700; margin-bottom: 3px; }
+    .req-text { font-size: 15px; font-weight: 600; color: #1f2937; }
+    .req-actions { display: flex; gap: 6px; }
+    .btn-mini { padding: 7px 10px; font-size: 12px; border-radius: 9px; }
+    .btn-ok { background: #dcfce7; color: #166534; }
+    .btn-del { background: #fee2e2; color: #991b1b; }
   </style>
 </head>
 <body>
   <div class="container">
-    <header>
+    <!-- HEADER -->
+    <div class="card header">
       <div class="brand">
-        <div class="brand-badge">🩷</div>
-        <h1>NoiDue</h1>
+        <div class="logo-badge">💗</div>
+        <span>NoiDue</span>
       </div>
-      <button class="btn-secondary hidden" id="btn-logout" onclick="logoutUtente()">Esci</button>
-    </header>
+      <button id="btnLogout" class="btn-soft hidden" type="button">Esci</button>
+    </div>
 
-    <!-- 1. REGISTRAZIONE / ACCESSO CON EMAIL E NICKNAME -->
-    <section class="panel" id="auth-section">
+    <!-- SCHERMATA 1: LOGIN / REGISTRAZIONE -->
+    <div id="authView" class="card">
       <h2>Accedi o registrati</h2>
       <p class="sub">Nessun numero di telefono: usa email, password e il tuo nickname.</p>
+      <input id="nicknameInput" type="text" placeholder="Il tuo nickname (es. Enrico)" />
+      <input id="emailInput" type="email" placeholder="Email" />
+      <input id="passwordInput" type="password" placeholder="Password (min. 6 caratteri)" />
+      <button id="btnAuth" class="btn-primary" type="button">Entra in NoiDue</button>
+      <div id="authStatus" class="status"></div>
+    </div>
 
-      <input class="field" type="text" id="auth-nickname" placeholder="Nickname (es. Marco / Giulia)">
-      <input class="field" type="email" id="auth-email" placeholder="Email">
-      <input class="field" type="password" id="auth-password" placeholder="Password (min. 6 caratteri)">
-
-      <button class="btn-primary" onclick="registratiOAccedi()">Entra in NoiDue</button>
-      <div class="status-msg" id="auth-status"></div>
-    </section>
-
-    <!-- 2. ABBINAMENTO COPPIA / GRUPPO PRIVATO -->
-    <section class="panel hidden" id="pair-section">
+    <!-- SCHERMATA 2: CREA O UNISCITI ALLA COPPIA -->
+    <div id="pairView" class="card hidden">
       <h2>Crea o unisciti alla coppia</h2>
-      <p class="sub">Ciao <strong id="user-nick-label"></strong>! Crea un nuovo gruppo privato o inserisci il codice coppia del tuo partner.</p>
+      <p class="sub">Ciao <strong id="welcomeName"></strong>! Crea un nuovo gruppo privato o inserisci il codice coppia del tuo partner.</p>
+      <button id="btnCreatePair" class="btn-primary" type="button">Crea nuovo gruppo privato</button>
+      <div style="height: 14px;"></div>
+      <input id="pairCodeInput" type="text" placeholder="Codice coppia (es. NOIDUE-A1B2C)" style="text-transform: uppercase;" />
+      <button id="btnJoinPair" class="btn-soft" type="button">Unisciti</button>
+      <div id="pairStatus" class="status"></div>
+    </div>
 
-      <button class="btn-primary" style="margin-bottom: 14px;" onclick="creaNuovaCoppia()">Crea nuovo gruppo privato</button>
-
-      <div class="row-between">
-        <input class="field" style="margin-bottom: 0;" type="text" id="pair-code-input" placeholder="Codice coppia (es. NOIDUE-A1B2C)">
-        <button class="btn-secondary" style="padding: 12px 14px;" onclick="uniscitiACoppia()">Unisciti</button>
-      </div>
-      <div class="status-msg" id="pair-status"></div>
-    </section>
-
-    <!-- 3. APP PRINCIPALE PRIVATA DELLA COPPIA -->
-    <section class="hidden" id="app-section">
-      <div class="panel" style="padding: 14px 16px;">
-        <div class="row-between">
-          <div>
-            <div class="badge-pair" id="pair-badge">Gruppo: ...</div>
-            <div class="meta" id="user-summary"></div>
-          </div>
-          <button class="btn-secondary" onclick="attivaPushFCM()">Attiva notifiche</button>
-        </div>
-        <div class="status-msg" id="push-status"></div>
+    <!-- SCHERMATA 3: APP PRINCIPALE -->
+    <div id="appView" class="card hidden">
+      <div class="pair-bar">
+        <span>Codice coppia: <span id="activePairCode" class="code-pill"></span></span>
+        <button id="btnCopyCode" class="btn-soft" type="button">Copia</button>
       </div>
 
-      <p class="sub">Le richieste qui sono visibili e notificate solo a voi due:</p>
+      <h2>Invia una richiesta</h2>
+      <p class="sub">Tocca un'azione rapida o scrivi un messaggio per il tuo partner.</p>
 
-      <div class="grid">
-        <button class="quick" onclick="inviaRichiesta('🛒 Fai la spesa')">
-          <span class="emoji">🛒</span>
-          <span>Fai la spesa</span>
-        </button>
-        <button class="quick" onclick="inviaRichiesta('🚗 Passa a prendermi')">
-          <span class="emoji">🚗</span>
-          <span>Passa a prendermi</span>
-        </button>
-        <button class="quick" onclick="inviaRichiesta('📞 Chiamami appena puoi')">
-          <span class="emoji">📞</span>
-          <span>Chiamami</span>
-        </button>
-        <button class="quick" onclick="inviaRichiesta('🍽️ Cosa mangiamo?')">
-          <span class="emoji">🍽️</span>
-          <span>Cosa mangiamo?</span>
-        </button>
-        <button class="quick" onclick="inviaRichiesta('💊 Ricordati le medicine')">
-          <span class="emoji">💊</span>
-          <span>Medicine / Integratori</span>
-        </button>
-        <button class="quick" onclick="inviaRichiesta('🏠 Sto tornando a casa')">
-          <span class="emoji">🏠</span>
-          <span>Sto tornando</span>
-        </button>
-        <button class="quick" onclick="inviaRichiesta('☕ Portami un caffè / sfizio')">
-          <span class="emoji">☕</span>
-          <span>Caffè / Sfizio</span>
-        </button>
-        <button class="quick" onclick="inviaRichiesta('📦 Passa a ritirare qualcosa')">
-          <span class="emoji">📦</span>
-          <span>Ritira qualcosa</span>
-        </button>
+      <div class="quick-grid">
+        <button class="btn-quick" type="button" data-msg="🛒 Fai la spesa">🛒 Fai la spesa</button>
+        <button class="btn-quick" type="button" data-msg="📞 Chiamami appena puoi">📞 Chiamami</button>
+        <button class="btn-quick" type="button" data-msg="🍽️ Cosa mangiamo?">🍽️ Cosa mangiamo?</button>
+        <button class="btn-quick" type="button" data-msg="❤️ Mi manchi">❤️ Mi manchi</button>
       </div>
 
-      <div class="custom-box">
-        <input class="field" type="text" id="custom-text" placeholder="Scrivi una richiesta..." onkeypress="if(event.key==='Enter') inviaTestoLibero()">
-        <button class="btn-primary" style="width: auto; padding: 0 18px;" onclick="inviaTestoLibero()">Invia</button>
+      <div class="custom-row">
+        <input id="customMsgInput" type="text" placeholder="Scrivi una richiesta..." />
+        <button id="btnSendCustom" type="button">Invia</button>
       </div>
+      <div id="appStatus" class="status"></div>
 
-      <div class="row-between" style="margin-bottom: 10px;">
-        <h3 style="margin: 0;">Richieste della coppia</h3>
-        <button class="btn-secondary" onclick="pulisciCompletate()">Pulisci completate</button>
-      </div>
-      <div id="requests-list"></div>
-    </section>
+      <h2 style="margin-top: 22px;">Richieste della coppia</h2>
+      <div id="requestsList" class="req-list"></div>
+    </div>
   </div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
       getAuth,
-      createUserWithEmailAndPassword,
-      signInWithEmailAndPassword,
-      signOut,
       onAuthStateChanged,
-      updateProfile
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      signOut
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import {
       getFirestore,
       doc,
-      setDoc,
       getDoc,
+      setDoc,
       updateDoc,
-      collection,
+      deleteDoc,
       addDoc,
+      collection,
       query,
       where,
-      orderBy,
       onSnapshot,
-      deleteDoc,
+      arrayUnion,
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-    import { getMessaging, getToken, onMessage } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js";
 
+    // CONFIGURAZIONE FIREBASE: INCOLLA QUI I TUOI DATI DI noi-due-app-46622
     const firebaseConfig = {
-      apiKey: "AIzaSyBu_0_dLcbxzFEzjPcr2GyH4RhHaD096ac",
+      apiKey: "INSERISCI_LA_TUA_API_KEY",
       authDomain: "noi-due-app-46622.firebaseapp.com",
       projectId: "noi-due-app-46622",
       storageBucket: "noi-due-app-46622.firebasestorage.app",
-      messagingSenderId: "450655644455",
-      appId: "1:450655644455:web:39899710f0f32a47221702",
-      measurementId: "G-S69BWT7QNC"
+      messagingSenderId: "INSERISCI_SENDER_ID",
+      appId: "INSERISCI_APP_ID"
     };
-
-    // Inserisci qui la tua chiave pubblica VAPID quando configuri Web Push in Firebase Cloud Messaging
-    const VAPID_PUBLIC_KEY = "";
-
-    // URL opzionale di una funzione/endpoint per l'invio push server-side
-    const PUSH_RELAY_URL = "";
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
-    const messaging = getMessaging(app);
+
+    const authView = document.getElementById("authView");
+    const pairView = document.getElementById("pairView");
+    const appView = document.getElementById("appView");
+    const btnLogout = document.getElementById("btnLogout");
+
+    const authStatus = document.getElementById("authStatus");
+    const pairStatus = document.getElementById("pairStatus");
+    const appStatus = document.getElementById("appStatus");
 
     let currentUser = null;
-    let currentNickname = "";
-    let currentPairId = null;
+    let currentUserData = null;
     let unsubscribeRequests = null;
 
-    function mostraSezione(idVisibile) {
-      ["auth-section", "pair-section", "app-section"].forEach(id => {
-        document.getElementById(id).classList.toggle("hidden", id !== idVisibile);
-      });
-      document.getElementById("btn-logout").classList.toggle("hidden", idVisibile === "auth-section");
+    function showView(viewName) {
+      authView.classList.add("hidden");
+      pairView.classList.add("hidden");
+      appView.classList.add("hidden");
+      btnLogout.classList.add("hidden");
+
+      if (viewName === "auth") {
+        authView.classList.remove("hidden");
+      } else if (viewName === "pair") {
+        pairView.classList.remove("hidden");
+        btnLogout.classList.remove("hidden");
+      } else if (viewName === "app") {
+        appView.classList.remove("hidden");
+        btnLogout.classList.remove("hidden");
+      }
     }
 
-    window.registratiOAccedi = async function () {
-      const nick = document.getElementById("auth-nickname").value.trim();
-      const email = document.getElementById("auth-email").value.trim();
-      const password = document.getElementById("auth-password").value;
-      const status = document.getElementById("auth-status");
+    function generatePairCode() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let code = "NOIDUE-";
+      for (let i = 0; i < 5; i++) {
+        code += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return code;
+    }
+
+    // LOGIN / REGISTRAZIONE
+    document.getElementById("btnAuth").addEventListener("click", async () => {
+      const nickname = document.getElementById("nicknameInput").value.trim();
+      const email = document.getElementById("emailInput").value.trim();
+      const password = document.getElementById("passwordInput").value;
 
       if (!email || !password) {
-        status.textContent = "Inserisci email e password.";
+        authStatus.textContent = "Inserisci email e password.";
         return;
       }
 
-      status.textContent = "Accesso in corso...";
+      authStatus.textContent = "Accesso in corso...";
       try {
-        const cred = await signInWithEmailAndPassword(auth, email, password);
-        if (nick) {
-          await updateProfile(cred.user, { displayName: nick });
-          await setDoc(doc(db, "users", cred.user.uid), { nickname: nick, email }, { merge: true });
-        }
+        await signInWithEmailAndPassword(auth, email, password);
+        authStatus.textContent = "";
       } catch (err) {
-        if (!nick) {
-          status.textContent = "Se è la prima volta, inserisci anche un nickname per registrarti.";
-          return;
+        if (err.code === "auth/user-not-found" || err.code === "auth/invalid-credential") {
+          try {
+            const cred = await createUserWithEmailAndPassword(auth, email, password);
+            await setDoc(doc(db, "users", cred.user.uid), {
+              nickname: nickname || email.split("@")[0],
+              email: email,
+              pairId: null,
+              createdAt: serverTimestamp()
+            });
+            authStatus.textContent = "";
+          } catch (regErr) {
+            authStatus.textContent = "Errore registrazione: " + regErr.message;
+          }
+        } else {
+          authStatus.textContent = "Errore accesso: " + err.message;
         }
-        try {
-          const cred = await createUserWithEmailAndPassword(auth, email, password);
-          await updateProfile(cred.user, { displayName: nick });
-          await setDoc(doc(db, "users", cred.user.uid), {
-            nickname: nick,
-            email,
-            pairId: null,
-            createdAt: serverTimestamp()
-          });
-        } catch (regErr) {
-          status.textContent = "Errore: " + regErr.message;
-        }
-      }
-    };
-
-    window.logoutUtente = async function () {
-      if (unsubscribeRequests) unsubscribeRequests();
-      await signOut(auth);
-    };
-
-    window.creaNuovaCoppia = async function () {
-      if (!currentUser) return;
-      const codice = "NOIDUE-" + Math.random().toString(36).substring(2, 7).toUpperCase();
-      await setDoc(doc(db, "pairs", codice), {
-        members: [currentUser.uid],
-        memberNicknames: { [currentUser.uid]: currentNickname },
-        createdAt: serverTimestamp()
-      });
-      await setDoc(doc(db, "users", currentUser.uid), { pairId: codice }, { merge: true });
-      currentPairId = codice;
-      avviaAppCoppia();
-    };
-
-    window.uniscitiACoppia = async function () {
-      if (!currentUser) return;
-      const codice = document.getElementById("pair-code-input").value.trim().toUpperCase();
-      const status = document.getElementById("pair-status");
-      if (!codice) {
-        status.textContent = "Inserisci il codice coppia.";
-        return;
-      }
-
-      const pairRef = doc(db, "pairs", codice);
-      const pairSnap = await getDoc(pairRef);
-      if (!pairSnap.exists()) {
-        status.textContent = "Gruppo coppia non trovato.";
-        return;
-      }
-
-      const data = pairSnap.data();
-      const members = Array.isArray(data.members) ? data.members : [];
-      if (!members.includes(currentUser.uid) && members.length >= 2) {
-        status.textContent = "Questo gruppo ha già 2 persone.";
-        return;
-      }
-
-      if (!members.includes(currentUser.uid)) {
-        members.push(currentUser.uid);
-      }
-      const memberNicknames = data.memberNicknames || {};
-      memberNicknames[currentUser.uid] = currentNickname;
-
-      await updateDoc(pairRef, { members, memberNicknames });
-      await setDoc(doc(db, "users", currentUser.uid), { pairId: codice }, { merge: true });
-      currentPairId = codice;
-      avviaAppCoppia();
-    };
-
-    window.attivaPushFCM = async function () {
-      const pushStatus = document.getElementById("push-status");
-      if (!VAPID_PUBLIC_KEY) {
-        pushStatus.textContent = "Inserisci prima la VAPID_PUBLIC_KEY nelle impostazioni del codice.";
-        return;
-      }
-      try {
-        const permission = await Notification.requestPermission();
-        if (permission !== "granted") {
-          pushStatus.textContent = "Permesso notifiche non concesso.";
-          return;
-        }
-        const token = await getToken(messaging, { vapidKey: VAPID_PUBLIC_KEY });
-        if (token && currentUser) {
-          await setDoc(doc(db, "users", currentUser.uid), { fcmToken: token }, { merge: true });
-          pushStatus.textContent = "Notifiche attive su questo dispositivo.";
-        }
-      } catch (e) {
-        pushStatus.textContent = "Impossibile attivare le notifiche: " + e.message;
-      }
-    };
-
-    window.inviaRichiesta = async function (testo) {
-      if (!currentUser || !currentPairId) return;
-      await addDoc(collection(db, "requests"), {
-        pairId: currentPairId,
-        text: testo,
-        authorId: currentUser.uid,
-        authorNickname: currentNickname,
-        done: false,
-        createdAt: serverTimestamp()
-      });
-
-      if (PUSH_RELAY_URL) {
-        try {
-          await fetch(PUSH_RELAY_URL, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              pairId: currentPairId,
-              senderUid: currentUser.uid,
-              senderNickname: currentNickname,
-              message: testo
-            })
-          });
-        } catch (err) {
-          console.error("Errore relay push:", err);
-        }
-      }
-    };
-
-    window.inviaTestoLibero = async function () {
-      const input = document.getElementById("custom-text");
-      if (input.value.trim() !== "") {
-        await window.inviaRichiesta("💬 " + input.value.trim());
-        input.value = "";
-      }
-    };
-
-    window.toggleCompletata = async function (id, statoAttuale) {
-      await updateDoc(doc(db, "requests", id), { done: !statoAttuale });
-    };
-
-    window.pulisciCompletate = async function () {
-      const container = document.getElementById("requests-list");
-      const doneCards = container.querySelectorAll("[data-done='true']");
-      for (const el of doneCards) {
-        await deleteDoc(doc(db, "requests", el.dataset.id));
-      }
-    };
-
-    function avviaAppCoppia() {
-      mostraSezione("app-section");
-      document.getElementById("pair-badge").textContent = "Gruppo privato: " + currentPairId;
-      document.getElementById("user-summary").textContent = "Connesso come " + currentNickname;
-
-      if (unsubscribeRequests) unsubscribeRequests();
-      const q = query(
-        collection(db, "requests"),
-        where("pairId", "==", currentPairId),
-        orderBy("createdAt", "desc")
-      );
-
-      unsubscribeRequests = onSnapshot(q, (snapshot) => {
-        const listEl = document.getElementById("requests-list");
-        listEl.innerHTML = "";
-        if (snapshot.empty) {
-          listEl.innerHTML = '<div class="card"><div class="meta">Nessuna richiesta in questo gruppo.</div></div>';
-          return;
-        }
-        snapshot.forEach((docSnap) => {
-          const item = docSnap.data();
-          const card = document.createElement("div");
-          card.className = "card" + (item.done ? " done" : "");
-          card.dataset.id = docSnap.id;
-          card.dataset.done = String(Boolean(item.done));
-          card.innerHTML = `
-            <div>
-              <div class="msg">${item.text}</div>
-              <div class="meta">Da ${item.authorNickname || "Partner"}</div>
-            </div>
-            <button class="btn-secondary" onclick="toggleCompletata('${docSnap.id}', ${Boolean(item.done)})">
-              ${item.done ? "Fatto ✓" : "Segna fatto"}
-            </button>
-          `;
-          listEl.appendChild(card);
-        });
-      });
-    }
-
-    onMessage(messaging, (payload) => {
-      const title = payload.notification?.title || "NoiDue";
-      const body = payload.notification?.body || "Nuova necessità nella coppia";
-      if (Notification.permission === "granted") {
-        new Notification(title, { body });
       }
     });
 
-    onAuthStateChanged(auth, async (user) => {
-      if (!user) {
-        currentUser = null;
-        currentPairId = null;
-        mostraSezione("auth-section");
+    // CREA NUOVO GRUPPO PRIVATO
+    document.getElementById("btnCreatePair").addEventListener("click", async () => {
+      if (!currentUser) {
+        pairStatus.textContent = "Sessione scaduta. Ricarica la pagina.";
         return;
       }
-      currentUser = user;
-      const userSnap = await getDoc(doc(db, "users", user.uid));
-      const userData = userSnap.exists() ? userSnap.data() : {};
-      currentNickname = userData.nickname || user.displayName || user.email.split("@")[0];
-      currentPairId = userData.pairId || null;
+      const btn = document.getElementById("btnCreatePair");
+      btn.disabled = true;
+      pairStatus.textContent = "Creazione gruppo in corso...";
 
-      if (!currentPairId) {
-        document.getElementById("user-nick-label").textContent = currentNickname;
-        mostraSezione("pair-section");
+      try {
+        const pairCode = generatePairCode();
+        await setDoc(doc(db, "pairs", pairCode), {
+          code: pairCode,
+          members: [currentUser.uid],
+          createdBy: currentUser.uid,
+          createdAt: serverTimestamp()
+        });
+
+        await setDoc(doc(db, "users", currentUser.uid), {
+          pairId: pairCode
+        }, { merge: true });
+
+        pairStatus.textContent = "";
+        await loadUserState(currentUser);
+      } catch (err) {
+        pairStatus.textContent = "Errore creazione gruppo: " + err.message;
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    // UNISCITI A GRUPPO ESISTENTE
+    document.getElementById("btnJoinPair").addEventListener("click", async () => {
+      if (!currentUser) return;
+      const code = document.getElementById("pairCodeInput").value.trim().toUpperCase();
+      if (!code) {
+        pairStatus.textContent = "Inserisci un codice coppia valido.";
+        return;
+      }
+
+      const btn = document.getElementById("btnJoinPair");
+      btn.disabled = true;
+      pairStatus.textContent = "Verifica codice in corso...";
+
+      try {
+        const pairRef = doc(db, "pairs", code);
+        const pairSnap = await getDoc(pairRef);
+
+        if (!pairSnap.exists()) {
+          pairStatus.textContent = "Codice coppia non trovato.";
+          btn.disabled = false;
+          return;
+        }
+
+        await updateDoc(pairRef, {
+          members: arrayUnion(currentUser.uid)
+        });
+
+        await setDoc(doc(db, "users", currentUser.uid), {
+          pairId: code
+        }, { merge: true });
+
+        pairStatus.textContent = "";
+        await loadUserState(currentUser);
+      } catch (err) {
+        pairStatus.textContent = "Errore ingresso gruppo: " + err.message;
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    // INVIO RICHIESTE
+    async function sendRequest(text) {
+      if (!text || !currentUser || !currentUserData?.pairId) return;
+      appStatus.textContent = "Invio in corso...";
+      try {
+        await addDoc(collection(db, "requests"), {
+          pairId: currentUserData.pairId,
+          senderUid: currentUser.uid,
+          senderName: currentUserData.nickname || "Partner",
+          text: text,
+          done: false,
+          createdAt: serverTimestamp()
+        });
+        appStatus.textContent = "";
+      } catch (err) {
+        appStatus.textContent = "Errore invio: " + err.message;
+      }
+    }
+
+    document.querySelectorAll(".btn-quick").forEach((btn) => {
+      btn.addEventListener("click", () => sendRequest(btn.dataset.msg));
+    });
+
+    document.getElementById("btnSendCustom").addEventListener("click", () => {
+      const input = document.getElementById("customMsgInput");
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = "";
+      sendRequest(text);
+    });
+
+    document.getElementById("btnCopyCode").addEventListener("click", async () => {
+      const code = currentUserData?.pairId;
+      if (!code) return;
+      try {
+        await navigator.clipboard.writeText(code);
+        appStatus.textContent = "Codice copiato: " + code;
+        setTimeout(() => { appStatus.textContent = ""; }, 2500);
+      } catch {
+        appStatus.textContent = "Codice: " + code;
+      }
+    });
+
+    btnLogout.addEventListener("click", async () => {
+      if (unsubscribeRequests) unsubscribeRequests();
+      await signOut(auth);
+    });
+
+    function listenRequests(pairId) {
+      if (unsubscribeRequests) unsubscribeRequests();
+      const q = query(collection(db, "requests"), where("pairId", "==", pairId));
+
+      unsubscribeRequests = onSnapshot(q, (snapshot) => {
+        const listEl = document.getElementById("requestsList");
+        listEl.innerHTML = "";
+
+        const items = [];
+        snapshot.forEach((docSnap) => {
+          items.push({ id: docSnap.id, ...docSnap.data() });
+        });
+
+        items.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+
+        if (items.length === 0) {
+          listEl.innerHTML = `<p class="sub">Nessuna richiesta ancora. Invia la prima!</p>`;
+          return;
+        }
+
+        items.forEach((item) => {
+          const row = document.createElement("div");
+          row.className = "req-item" + (item.done ? " done" : "");
+
+          const left = document.createElement("div");
+          left.innerHTML = `
+            <div class="req-meta">Da ${item.senderName}</div>
+            <div class="req-text">${item.text}</div>
+          `;
+
+          const actions = document.createElement("div");
+          actions.className = "req-actions";
+
+          const btnDone = document.createElement("button");
+          btnDone.className = "btn-mini btn-ok";
+          btnDone.textContent = item.done ? "Riapri" : "Fatto";
+          btnDone.onclick = () => updateDoc(doc(db, "requests", item.id), { done: !item.done });
+
+          const btnDel = document.createElement("button");
+          btnDel.className = "btn-mini btn-del";
+          btnDel.textContent = "✕";
+          btnDel.onclick = () => deleteDoc(doc(db, "requests", item.id));
+
+          actions.appendChild(btnDone);
+          actions.appendChild(btnDel);
+          row.appendChild(left);
+          row.appendChild(actions);
+          listEl.appendChild(row);
+        });
+      }, (err) => {
+        appStatus.textContent = "Errore sincronizzazione: " + err.message;
+      });
+    }
+
+    async function loadUserState(user) {
+      const userRef = doc(db, "users", user.uid);
+      const snap = await getDoc(userRef);
+      const typedNick = document.getElementById("nicknameInput").value.trim();
+
+      if (!snap.exists()) {
+        currentUserData = {
+          nickname: typedNick || user.email.split("@")[0],
+          email: user.email,
+          pairId: null
+        };
+        await setDoc(userRef, { ...currentUserData, createdAt: serverTimestamp() });
       } else {
-        avviaAppCoppia();
+        currentUserData = snap.data();
+      }
+
+      if (!currentUserData.pairId) {
+        document.getElementById("welcomeName").textContent = currentUserData.nickname;
+        showView("pair");
+      } else {
+        document.getElementById("activePairCode").textContent = currentUserData.pairId;
+        showView("app");
+        listenRequests(currentUserData.pairId);
+      }
+    }
+
+    onAuthStateChanged(auth, async (user) => {
+      currentUser = user;
+      if (!user) {
+        currentUserData = null;
+        showView("auth");
+        return;
+      }
+      try {
+        await loadUserState(user);
+      } catch (err) {
+        authStatus.textContent = "Errore caricamento profilo: " + err.message;
+        showView("auth");
       }
     });
   </script>
 </body>
 </html>
-
