@@ -251,7 +251,7 @@
       <button class="btn-secondary hidden" id="btn-logout" onclick="logoutUtente()">Esci</button>
     </header>
 
-    <!-- 1. SCHERMATA REGISTRAZIONE / ACCESSO CON EMAIL E NICKNAME -->
+    <!-- 1. REGISTRAZIONE / ACCESSO CON EMAIL E NICKNAME -->
     <section class="panel" id="auth-section">
       <h2>Accedi o registrati</h2>
       <p class="sub">Nessun numero di telefono: usa email, password e il tuo nickname.</p>
@@ -264,7 +264,7 @@
       <div class="status-msg" id="auth-status"></div>
     </section>
 
-    <!-- 2. SCHERMATA ABBINAMENTO COPPIA / GRUPPO PRIVATO -->
+    <!-- 2. ABBINAMENTO COPPIA / GRUPPO PRIVATO -->
     <section class="panel hidden" id="pair-section">
       <h2>Crea o unisciti alla coppia</h2>
       <p class="sub">Ciao <strong id="user-nick-label"></strong>! Crea un nuovo gruppo privato o inserisci il codice coppia del tuo partner.</p>
@@ -272,7 +272,7 @@
       <button class="btn-primary" style="margin-bottom: 14px;" onclick="creaNuovaCoppia()">Crea nuovo gruppo privato</button>
 
       <div class="row-between">
-        <input class="field" style="margin-bottom: 0;" type="text" id="pair-code-input" placeholder="Codice coppia (es. COPPIA-8492)">
+        <input class="field" style="margin-bottom: 0;" type="text" id="pair-code-input" placeholder="Codice coppia (es. NOIDUE-A1B2C)">
         <button class="btn-secondary" style="padding: 12px 14px;" onclick="uniscitiACoppia()">Unisciti</button>
       </div>
       <div class="status-msg" id="pair-status"></div>
@@ -368,20 +368,20 @@
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
     import { getMessaging, getToken, onMessage } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js";
 
-    // SOSTITUISCI CON I DATI DEL TUO PROGETTO FIREBASE
     const firebaseConfig = {
-      apiKey: "INSERISCI_API_KEY",
-      authDomain: "INSERISCI_AUTH_DOMAIN",
-      projectId: "INSERISCI_PROJECT_ID",
-      storageBucket: "INSERISCI_STORAGE_BUCKET",
-      messagingSenderId: "INSERISCI_MESSAGING_SENDER_ID",
-      appId: "INSERISCI_APP_ID"
+      apiKey: "AIzaSyBu_0_dLcbxzFEzjPcr2GyH4RhHaD096ac",
+      authDomain: "noi-due-app-46622.firebaseapp.com",
+      projectId: "noi-due-app-46622",
+      storageBucket: "noi-due-app-46622.firebasestorage.app",
+      messagingSenderId: "450655644455",
+      appId: "1:450655644455:web:39899710f0f32a47221702",
+      measurementId: "G-S69BWT7QNC"
     };
 
-    // SOSTITUISCI CON LA TUA VAPID PUBLIC KEY DA FIREBASE CLOUD MESSAGING
-    const VAPID_PUBLIC_KEY = "INSERISCI_VAPID_PUBLIC_KEY";
+    // Inserisci qui la tua chiave pubblica VAPID quando configuri Web Push in Firebase Cloud Messaging
+    const VAPID_PUBLIC_KEY = "";
 
-    // OPZIONALE: URL del tuo endpoint/function che inoltra la notifica push tramite FCM
+    // URL opzionale di una funzione/endpoint per l'invio push server-side
     const PUSH_RELAY_URL = "";
 
     const app = initializeApp(firebaseConfig);
@@ -494,6 +494,10 @@
 
     window.attivaPushFCM = async function () {
       const pushStatus = document.getElementById("push-status");
+      if (!VAPID_PUBLIC_KEY) {
+        pushStatus.textContent = "Inserisci prima la VAPID_PUBLIC_KEY nelle impostazioni del codice.";
+        return;
+      }
       try {
         const permission = await Notification.requestPermission();
         if (permission !== "granted") {
@@ -629,3 +633,4 @@
   </script>
 </body>
 </html>
+
